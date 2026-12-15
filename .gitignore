@@ -1,3 +1,7 @@
 .luarc.json
 
 /.luarc.json
+
+# Rendered example output (built by the Pages workflow)
+/index.html
+/example_files/
