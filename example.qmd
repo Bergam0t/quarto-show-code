@@ -5,8 +5,11 @@ format:
         output-file: index.html
         height: 800 # default height and width ensure consistent behaviour on different screens
         width: 1250
+        css: example_assets/show-code-brand.css
 filters:
     - show-code
+show-code:
+    class: brand
 ---
 
 ## Add `{.show-code}` after a slide's title to share the whole slide {.show-code}
@@ -60,6 +63,42 @@ The code below is pulled in with an `include` shortcode. The overlay shows the s
 
 ```python
 {{< include example_assets/snippet.py >}}
+```
+
+## Style every overlay from the document header {.show-code}
+
+Every overlay in this deck uses the deck's colours and fonts. A class is set in the header:
+
+```yaml
+show-code:
+  class: brand
+```
+
+and the class is defined in CSS by setting the `--show-code-*` properties:
+
+```css
+.show-code-overlay.brand {
+  --show-code-bg: var(--ds-surface);
+  --show-code-font: var(--ds-font-mono);
+}
+```
+
+## Give one overlay its own style {.show-code show-code-class="light"}
+
+This slide's overlay uses the built-in `light` style, in place of the deck's class:
+
+```md
+## My slide {.show-code show-code-class="light"}
+```
+
+It works on `.show-code` divs too. The attribute is left out of the code shown, just like `.show-code`.
+
+## Or tweak one with inline CSS {.show-code show-code-style="--show-code-bg: var(--ds-heather-deep); --show-code-font-size: 22px"}
+
+`show-code-style` adds CSS to this one overlay. It's applied on top of the deck's class, so you only need to set what changes:
+
+```md
+## My slide {.show-code show-code-style="--show-code-font-size: 22px"}
 ```
 
 {{< include _example_section.qmd >}}

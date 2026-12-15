@@ -33,13 +33,15 @@ jobs:
       - name: Render example
         run: quarto render example.qmd
 
-      # example.qmd renders to index.html plus its example_files/ support folder.
-      # Copy just those into a clean folder so the rest of the repo isn't published.
+      # example.qmd renders to index.html plus its example_files/ support folder,
+      # and links its own CSS from example_assets/. Copy just those into a clean
+      # folder so the rest of the repo isn't published.
       - name: Collect site files
         run: |
-          mkdir _site
+          mkdir -p _site/example_assets
           cp index.html _site/
           cp -r example_files _site/
+          cp example_assets/*.css _site/example_assets/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

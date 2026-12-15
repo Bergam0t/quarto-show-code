@@ -70,6 +70,60 @@ This explanation won't be shown.
 
 The div is removed when the slide is built, so it doesn't change the slide's layout. If you mark several parts of the same slide, they're combined into one button.
 
+### Styling the overlay
+
+The overlay's look is controlled by CSS custom properties. Set any of them in your own CSS to change it:
+
+| Property | Default | Controls |
+|---|---|---|
+| `--show-code-backdrop` | `rgba(0, 0, 0, 0.65)` | The dimmed area behind the dialog |
+| `--show-code-bg` | `#1e293b` | Dialog background |
+| `--show-code-fg` | `#e2e8f0` | Text colour |
+| `--show-code-toolbar-bg` | `#0f172a` | Toolbar background |
+| `--show-code-title-fg` | inherits `--show-code-fg` | Toolbar title colour |
+| `--show-code-button-bg` | `#334155` | Copy and close buttons |
+| `--show-code-button-hover-bg` | `#475569` | Buttons on hover or focus |
+| `--show-code-border` | `rgba(255, 255, 255, 0.3)` | Button borders |
+| `--show-code-radius` | `10px` | Dialog corner radius |
+| `--show-code-width` | `1000px` | Maximum dialog width |
+| `--show-code-font` | `ui-monospace, Consolas, monospace` | Code font |
+| `--show-code-font-size` | `15px` | Code font size |
+| `--show-code-ui-font` | `system-ui, sans-serif` | Toolbar font |
+
+The overlay sits outside the slides, so set the properties on `:root` to change every overlay, or put them under a class:
+
+```css
+.show-code-overlay.my-style {
+  --show-code-bg: #fdf6e3;
+  --show-code-fg: #3b3b3b;
+  --show-code-font-size: 18px;
+}
+```
+
+To use a class for every overlay in a deck, name it in the document header. You can also add inline CSS there:
+
+```yml
+show-code:
+  class: my-style
+  style: "--show-code-width: 1200px"
+```
+
+To style a single overlay, add `show-code-class` or `show-code-style` to its heading or div:
+
+```md
+## My slide {.show-code show-code-class="light"}
+
+::: {.show-code show-code-style="--show-code-font-size: 22px"}
+...
+:::
+```
+
+A slide's own `show-code-class` replaces the deck's `class`, and its own `show-code-style` replaces the deck's `style`. Inline CSS (`style`) wins over anything set by a class. Like `.show-code`, these attributes are left out of the code shown.
+
+The extension comes with one ready-made class, `light`, for a light overlay.
+
+Classes are added to the `.show-code-overlay` element, so a class can change the backdrop too. Inline CSS is applied to the `.show-code-dialog` element inside it, so `show-code-style="background: white"` changes the dialog, not the backdrop.
+
 ### Keyboard and copying
 
 While the overlay is open, key presses don't reach the slides, so arrow keys won't change slide behind it. `Esc` closes it, and `Ctrl`/`Cmd` + `A` selects just the code.

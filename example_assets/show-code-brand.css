@@ -1,0 +1,18 @@
+/* Overlays in the deck's house style: the --show-code-* properties mapped to
+   the sammi-brand tokens. Applied to every overlay with
+     show-code:
+       class: brand
+   in the document header. */
+.show-code-overlay.brand {
+  --show-code-backdrop: rgba(14, 31, 23, 0.8);
+  --show-code-bg: var(--ds-surface);
+  --show-code-fg: var(--ds-text);
+  --show-code-toolbar-bg: var(--ds-chrome);
+  --show-code-title-fg: var(--ds-gold);
+  --show-code-button-bg: var(--ds-surface-2);
+  --show-code-button-hover-bg: var(--ds-border-strong);
+  --show-code-border: var(--ds-border);
+  --show-code-radius: var(--ds-radius);
+  --show-code-font: var(--ds-font-mono);
+  --show-code-ui-font: var(--ds-font-ui);
+}
