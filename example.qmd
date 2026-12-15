@@ -1,0 +1,65 @@
+---
+title: "Show Code Demo"
+format:
+    revealjs:
+        output-file: index.html
+        height: 800 # default height and width ensure consistent behaviour on different screens
+        width: 1250
+filters:
+    - show-code
+---
+
+## Add `{.show-code}` after a slide's title to share the whole slide {.show-code}
+
+Click **View code** in the bottom-right corner to see the markdown that built this slide, and copy it.
+
+::: {.incremental}
+- The overlay shows the slide's source exactly as written
+- `.show-code` itself is left out, so what you copy is ready to paste
+:::
+
+## Or wrap part of a slide in a `.show-code` div
+
+The overlay for this slide only shows the columns below, not this explanation.
+
+:::: {.show-code}
+::::: {.columns}
+
+::: {.column width="50%"}
+Left column
+:::
+
+::: {.column width="50%"}
+Right column
+:::
+
+:::::
+::::
+
+The div is removed when the slide is built, so it can't change the layout.
+
+## Mark several parts of a slide
+
+:::: {.show-code}
+::: {.fragment}
+Each marked part ...
+:::
+::::
+
+This sentence isn't included.
+
+:::: {.show-code}
+::: {.fragment}
+... is combined into one overlay
+:::
+::::
+
+## Shortcodes and options that never appear on the slide are included {.show-code}
+
+The code below is pulled in with an `include` shortcode. The overlay shows the shortcode, rather than the code it pulls in.
+
+```python
+{{< include example_assets/snippet.py >}}
+```
+
+{{< include _example_section.qmd >}}

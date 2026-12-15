@@ -1,0 +1,5 @@
+# Slides from included files
+
+## This slide comes from `_example_section.qmd` {.show-code}
+
+Slides pulled in with `{{</* include */>}}` work too: the filter follows includes when it reads the source.
