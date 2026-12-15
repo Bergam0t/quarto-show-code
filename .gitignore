@@ -5,3 +5,6 @@
 # Rendered example output (built by the Pages workflow)
 /index.html
 /example_files/
+
+# Installed for the example only; not shipped with this extension
+_extensions/bergam0t/sammi-brand/

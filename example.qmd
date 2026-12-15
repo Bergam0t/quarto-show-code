@@ -1,7 +1,7 @@
 ---
 title: "Show Code Demo"
 format:
-    revealjs:
+    sammi-brand-revealjs:
         output-file: index.html
         height: 800 # default height and width ensure consistent behaviour on different screens
         width: 1250
